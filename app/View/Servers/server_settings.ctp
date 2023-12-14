@@ -7,6 +7,8 @@
         echo $this->element('healthElements/tabs', array('active_tab' => $tab));
         if (in_array($tab, ['MISP', 'Security', 'Encryption', 'Proxy', 'Plugin', 'SimpleBackgroundJobs'], true)) {
             echo $this->element('healthElements/settings_tab');
+        } else if ($tab === 'LDAP') {
+            echo $this->element('healthElements/ldap');
         } else if ($tab === 'diagnostics') {
             echo $this->element('healthElements/diagnostics');
         } else if ($tab === 'workers') {

@@ -574,6 +574,8 @@ class ACLComponent extends Component
                 'upgrade2324' => array(),
                 'cleanModelCaches' => array(),
                 'updateDatabase' => array(),
+                'apachesecureauthdiag' => array(),
+                'ldapdiag' => array(),
                 'rest' => ['perm_auth'],
             ),
             'shadowAttributes' => array(

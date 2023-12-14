@@ -1028,7 +1028,8 @@ class ServersController extends AppController
             'Proxy' => array('count' => 0, 'errors' => 0, 'severity' => 5),
             'Security' => array('count' => 0, 'errors' => 0, 'severity' => 5),
             'Plugin' => array('count' => 0, 'errors' => 0, 'severity' => 5),
-            'SimpleBackgroundJobs' => array('count' => 0, 'errors' => 0, 'severity' => 5)
+            'SimpleBackgroundJobs' => array('count' => 0, 'errors' => 0, 'severity' => 5),
+            'LDAP' => array('count' => 0, 'errors' => 0, 'severity' => 5)
         );
 
         $writeableErrors = array(0 => __('OK'), 1 => __('not found'), 2 => __('is not writeable'));
@@ -1820,8 +1821,42 @@ class ServersController extends AppController
         if ($result === true) {
             return new CakeResponse(array('body'=> json_encode(array('saved' => true, 'success' => 'ZeroMQ server successfully started.')), 'status'=>200, 'type' => 'json'));
         } else {
-            return new CakeResponse(array('body'=> json_encode(array('saved' => false, 'errors' => $result)), 'status'=>200, 'type' => 'json'));
+            return new CakeResponse(array('body' => json_encode(array('saved' => false, 'errors' => $result)), 'status' => 200, 'type' => 'json'));
         }
+    }
+
+
+    public function apachesecureauthdiag($action)
+    {
+        if (!$this->_isSiteAdmin()) {
+            throw new MethodNotAllowedException('You are not authorised to do that.');
+        }
+        return new CakeResponse(
+            array('body' => json_encode(
+                array(
+                    'message' => rand()&1 == 0? "Some zero message" . $action: "Some one message!!" . $action, 
+                    'errors' => null
+                    )
+                ), 
+                'status' => 200, 
+                'type' => 'json'));
+    }
+
+    public function ldapdiag($action)
+    {
+        if (!$this->_isSiteAdmin()) {
+            throw new MethodNotAllowedException('You are not authorised to do that.');
+        }
+        return new CakeResponse(
+            array('body' => json_encode(
+                array(
+                    'message' => rand()&1 == 0? "Some zero LDAP message" . $action: "Some one LDAP message!!" . $action, 
+                    'errors' => null
+                    )
+                ), 
+                'status' => 200, 
+                'type' => 'json')
+            );
     }
 
     public function stopZeroMQServer()
